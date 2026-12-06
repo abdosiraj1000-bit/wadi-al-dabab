@@ -476,6 +476,8 @@ func say(speaker: String, text: String) -> void:
 	body_label.text = text
 	body_label.visible_characters = 0
 	_typing = true
+	dialogue.offset_top = -252
+	body_label.custom_minimum_size = Vector2(0, 70)
 	dialogue.visible = true
 	await _wait_typing()
 	dialogue.visible = false
@@ -488,15 +490,17 @@ func ask(speaker: String, text: String, options: Array) -> int:
 	body_label.text = text
 	body_label.visible_characters = -1
 	_typing = false
+	dialogue.offset_top = -336
+	body_label.custom_minimum_size = Vector2(0, 52)
 	for c in choices_box.get_children():
 		c.queue_free()
 	var made := []
 	for i in options.size():
 		var b := TouchButton.new()
 		b.setup(self, str(options[i]), 0.0, false)
-		b.font_size = 24
+		b.font_size = 22
 		b.circle = false
-		b.custom_minimum_size = Vector2(0, 58)
+		b.custom_minimum_size = Vector2(0, 50)
 		b.size = Vector2(900, 58)
 		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.set_meta("role", "choice")
