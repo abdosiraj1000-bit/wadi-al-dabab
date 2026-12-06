@@ -351,6 +351,11 @@ func _debug_jump(kind: String) -> void:
 	if kind == "world":
 		hud.set_objective("اصرف أرواح الضباب الثلاث")
 		return
+	if kind == "dlg":
+		motes_collected = TOTAL_MOTES
+		hud.set_motes(motes_collected, TOTAL_MOTES)
+		_guardian_arrives()
+		return
 	var idx := int(kind.substr(3)) - 1
 	state = "ending"
 	world.set_mood(int(ENDINGS[idx]["mood"]))
