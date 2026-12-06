@@ -136,6 +136,7 @@ func _start_quest() -> void:
 		return
 	hud.hide_title()
 	state = "play"
+	print("QUEST start")
 	sfx.play("ui")
 	hud.toast("اصرف أرواح الضباب الثلاث")
 	hud.set_objective("اصرف أرواح الضباب الثلاث")
@@ -156,6 +157,7 @@ func _on_attack() -> void:
 				wisps_left -= 1
 				world.spawn_mote(w.position)
 				hud.toast("تبدّدت روح — بذرة نور سقطت")
+				print("QUEST wisp cleared, left=", wisps_left)
 				if wisps_left <= 0:
 					hud.set_objective("اجمع بذور النور الثلاث")
 		if hit:
@@ -167,6 +169,7 @@ func _check_motes() -> void:
 		if is_instance_valid(m) and m.position.distance_to(hero.position + Vector3(0, 1.0, 0)) < 2.2:
 			world.collect_mote(m)
 			motes_collected += 1
+			print("QUEST seed=", motes_collected)
 			sfx.play("chime")
 			hud.set_motes(motes_collected, TOTAL_MOTES)
 			if motes_collected < TOTAL_MOTES:
@@ -207,6 +210,7 @@ func _on_interact() -> void:
 func _guardian_arrives() -> void:
 	guardian_awake = true
 	state = "cutscene"
+	print("QUEST guardian awake")
 	world.guardian_show()
 	sfx.play("appear")
 	hud.set_objective("تحدّث إلى حارس الضباب")
@@ -249,9 +253,11 @@ const ENDINGS := [
 func _run_dialogue() -> void:
 	await hud.say("حارس الضباب",
 		"قِف يا ابنَ الأرض. ثلاثُ بذورٍ من نور الوادي في يدك، وليست لك.")
+	print("QUEST dialogue opened")
 	var c1: int = await hud.ask("حارس الضباب", "ماذا تفعل بها؟",
 		["أزرعها في الشجرة", "أعطيها للحارس"])
 	sfx.play("ui")
+	print("QUEST choice1=", c1)
 	if c1 == 0:
 		await hud.say("حارس الضباب",
 			"الشجرة نائمةٌ منذ قرون. لو أيقظتَها تبدّد ضبابي، وذهبتُ معه إلى لا مكان.")
@@ -275,6 +281,7 @@ func _ending_index(i: int) -> void:
 
 func _ending(title: String, body: String, mood: int, bloom: bool, guardian_stays: bool) -> void:
 	state = "ending"
+	print("QUEST ending: ", title)
 	hud.hide_interact()
 	world.set_mood(mood)
 	world.bloom_tree(bloom)

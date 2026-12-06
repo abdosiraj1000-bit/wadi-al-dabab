@@ -376,6 +376,31 @@ func _build_clouds_and_distance() -> void:
 			Mats.sphere(cluster, rng.randf_range(5.5, 10.0), cloud_mat, off,
 				Vector3(1.0, 0.5, 1.0), 14, 8)
 
+	# a sun disc and high thin clouds so the sky is not empty
+	var sun_quad := QuadMesh.new()
+	sun_quad.size = Vector2(150, 150)
+	var sun_mat := StandardMaterial3D.new()
+	sun_mat.albedo_color = Color(1.0, 0.95, 0.80, 0.55)
+	sun_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	sun_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sun_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	sun_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	var sun_mi := MeshInstance3D.new()
+	sun_mi.mesh = sun_quad
+	sun_mi.material_override = sun_mat
+	sun_mi.position = Vector3(-260, 150, -330)
+	sun_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(sun_mi)
+
+	for p in [Vector3(-20, 58, -40), Vector3(45, 64, 30), Vector3(-70, 52, 20), Vector3(20, 70, 90)]:
+		var high := Node3D.new()
+		high.position = p
+		add_child(high)
+		for k in 4:
+			Mats.sphere(high, rng.randf_range(9.0, 15.0), cloud_mat,
+				Vector3(rng.randf_range(-12, 12), rng.randf_range(-2, 2), rng.randf_range(-8, 8)),
+				Vector3(1.0, 0.28, 1.0), 12, 6)
+
 	# far floating islands
 	var rock := Mats.lit(Color(0.42, 0.40, 0.44), 0.95)
 	var grass := Mats.lit(Color(0.40, 0.62, 0.40), 0.95)
