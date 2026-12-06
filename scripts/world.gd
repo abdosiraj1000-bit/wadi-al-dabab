@@ -14,6 +14,7 @@ var petal_particles: CPUParticles3D
 var env: Environment
 var sun: DirectionalLight3D
 var lake_mat: StandardMaterial3D
+var sky_mat: ProceduralSkyMaterial
 var ambience: Array[MeshInstance3D] = []
 var rng := RandomNumberGenerator.new()
 
@@ -39,7 +40,7 @@ func build() -> void:
 
 # ---------------------------------------------------------------- environment
 func _build_sky_and_light() -> void:
-	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat = ProceduralSkyMaterial.new()
 	sky_mat.sky_top_color = Color(0.06, 0.26, 0.66)
 	sky_mat.sky_horizon_color = Color(0.82, 0.91, 1.0)
 	sky_mat.sky_curve = 0.3
@@ -537,24 +538,46 @@ func bloom_tree(on: bool) -> void:
 
 func set_mood(mood: int) -> void:
 	match mood:
-		0:  # bright day
-			env.fog_light_color = Color(0.78, 0.88, 0.99)
-			env.fog_density = 0.0045
-			sun.light_color = Color(1.0, 0.96, 0.88)
-			sun.light_energy = 1.35
+		0:  # bright open day
+			sky_mat.sky_top_color = Color(0.10, 0.38, 0.78)
+			sky_mat.sky_horizon_color = Color(0.88, 0.95, 1.0)
+			sky_mat.ground_horizon_color = Color(0.74, 0.84, 0.80)
+			env.fog_light_color = Color(0.84, 0.92, 1.0)
+			env.fog_density = 0.0028
+			env.ambient_light_energy = 0.55
+			sun.light_color = Color(1.0, 0.97, 0.90)
+			sun.light_energy = 1.7
 			guardian_light.light_color = Color(0.6, 0.9, 1.0)
-		1:  # twilight / mist rule
-			env.fog_light_color = Color(0.55, 0.48, 0.72)
-			env.fog_density = 0.012
-			sun.light_color = Color(0.85, 0.78, 0.95)
-			sun.light_energy = 0.9
-			guardian_light.light_color = Color(0.85, 0.55, 0.95)
+		1:  # deep twilight
+			sky_mat.sky_top_color = Color(0.13, 0.09, 0.34)
+			sky_mat.sky_horizon_color = Color(0.72, 0.52, 0.82)
+			sky_mat.ground_horizon_color = Color(0.35, 0.26, 0.48)
+			env.fog_light_color = Color(0.52, 0.40, 0.72)
+			env.fog_density = 0.013
+			env.ambient_light_energy = 0.35
+			sun.light_color = Color(0.86, 0.72, 1.0)
+			sun.light_energy = 0.75
+			guardian_light.light_color = Color(0.9, 0.55, 1.0)
 		2:  # golden dawn
-			env.fog_light_color = Color(1.0, 0.86, 0.70)
-			env.fog_density = 0.003
-			sun.light_color = Color(1.0, 0.88, 0.72)
-			sun.light_energy = 1.6
-			guardian_light.light_color = Color(1.0, 0.85, 0.55)
+			sky_mat.sky_top_color = Color(0.26, 0.46, 0.82)
+			sky_mat.sky_horizon_color = Color(1.0, 0.86, 0.62)
+			sky_mat.ground_horizon_color = Color(0.96, 0.80, 0.60)
+			env.fog_light_color = Color(1.0, 0.88, 0.68)
+			env.fog_density = 0.0032
+			env.ambient_light_energy = 0.8
+			sun.light_color = Color(1.0, 0.82, 0.56)
+			sun.light_energy = 2.0
+			guardian_light.light_color = Color(1.0, 0.88, 0.60)
+		3:  # cold empty grey
+			sky_mat.sky_top_color = Color(0.42, 0.48, 0.56)
+			sky_mat.sky_horizon_color = Color(0.78, 0.82, 0.86)
+			sky_mat.ground_horizon_color = Color(0.62, 0.64, 0.66)
+			env.fog_light_color = Color(0.70, 0.74, 0.78)
+			env.fog_density = 0.008
+			env.ambient_light_energy = 0.5
+			sun.light_color = Color(0.86, 0.88, 0.92)
+			sun.light_energy = 0.9
+			guardian_light.light_color = Color(0.75, 0.80, 0.85)
 
 
 func _process(delta: float) -> void:
