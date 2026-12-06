@@ -188,6 +188,7 @@ func _build_hud() -> void:
 	attack_button.size = Vector2(116, 116)
 	hud_root.add_child(attack_button)
 	_touch_buttons.append(attack_button)
+	attack_button.set_meta("role", "attack")
 
 	interact_button = TouchButton.new()
 	interact_button.setup(self, "تفاعل", 48.0, false)
@@ -197,6 +198,7 @@ func _build_hud() -> void:
 	interact_button.visible = false
 	hud_root.add_child(interact_button)
 	_touch_buttons.append(interact_button)
+	interact_button.set_meta("role", "interact")
 
 	mute_button = TouchButton.new()
 	mute_button.setup(self, "♪", 26.0, false)
@@ -206,6 +208,7 @@ func _build_hud() -> void:
 	mute_button.size = Vector2(52, 52)
 	hud_root.add_child(mute_button)
 	_touch_buttons.append(mute_button)
+	mute_button.set_meta("role", "mute")
 
 
 func _build_title() -> void:
